@@ -1,0 +1,62 @@
+<nav class="navbar navbar-dark bg-success">
+  <div class="container">
+    <span class="navbar-brand"> Mes Réservations</span>
+    <a class="btn btn-outline-light btn-sm" routerLink="/dashboard-membre">Retour</a>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-success text-white">
+      <h5 class="mb-0">Historique des réservations</h5>
+    </div>
+
+    <div class="card-body">
+      @if (reservations && reservations.length === 0) {
+      <div class="alert alert-info">Aucune réservation trouvée.</div>
+      } @if (reservations && reservations.length > 0) {
+      <table class="table table-bordered">
+        <thead class="table-success">
+          <tr>
+            <th>ID</th>
+            <th>Séance</th>
+            <th>Date réservation</th>
+            <th>Statut</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (r of reservations; track r.id) {
+          <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.seance?.titre }}</td>
+            <td>{{ r.dateReservation | date : 'dd/MM/yyyy HH:mm' }}</td>
+
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-warning': r.statut === 'EN_ATTENTE',
+                  'bg-success': r.statut === 'ACCEPTEE',
+                  'bg-danger': r.statut === 'REFUSEE',
+                  'bg-secondary': r.statut === 'ANNULEE'
+                }"
+              >
+                {{ r.statut }}
+              </span>
+            </td>
+
+            <td>
+              @if (r.statut === 'EN_ATTENTE' || r.statut === 'ACCEPTEE') {
+              <button class="btn btn-danger btn-sm" (click)="annuler(r.id)">Annuler</button>
+              }
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+      }
+    </div>
+  </div>
+</div>

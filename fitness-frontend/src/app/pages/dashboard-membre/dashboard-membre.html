@@ -1,0 +1,84 @@
+<nav class="navbar navbar-dark bg-primary">
+  <div class="container">
+    <span class="navbar-brand"> Fitness , Espace Membre</span>
+    <div>
+      <span class="text-white me-3">Bonjour, {{ user?.prenom }}</span>
+      <button class="btn btn-outline-light btn-sm" (click)="logout()">Déconnexion</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm border-primary">
+        <div class="card-body">
+          <h5>Programmes</h5>
+          <a routerLink="/programmes" class="btn btn-primary btn-sm mt-2">Voir</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm border-success">
+        <div class="card-body">
+          <h5>Réservations</h5>
+          <a routerLink="/reservations" class="btn btn-success btn-sm mt-2">Voir</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm border-info">
+        <div class="card-body">
+          <h5>Progression</h5>
+          <a routerLink="/progression" class="btn btn-info btn-sm mt-2">Voir</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm border-warning">
+        <div class="card-body">
+          <h5>💳 Abonnement</h5>
+          <p class="badge bg-success mt-2">{{ abonnementStatut }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-warning">
+      <h5 class="mb-0">Mon Abonnement</h5>
+    </div>
+
+    <div class="card-body">
+      @if (abonnementActif) {
+      <div>
+        <p><strong>Type:</strong> {{ abonnementActif.type }}</p>
+        <p><strong>Début:</strong> {{ abonnementActif.dateDebut }}</p>
+        <p><strong>Fin:</strong> {{ abonnementActif.dateFin }}</p>
+        <p>
+          <strong>Statut:</strong>
+          <span class="badge bg-success">{{ abonnementActif.statut }}</span>
+        </p>
+      </div>
+      } @else {
+      <div>
+        <p>Aucun abonnement actif.</p>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-primary btn-sm" (click)="souscrire('MENSUEL')">
+            Mensuel
+          </button>
+          <button class="btn btn-outline-primary btn-sm" (click)="souscrire('TRIMESTRIEL')">
+            Trimestriel
+          </button>
+          <button class="btn btn-outline-primary btn-sm" (click)="souscrire('ANNUEL')">
+            Annuel
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>

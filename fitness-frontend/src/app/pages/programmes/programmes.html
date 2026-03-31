@@ -1,0 +1,17 @@
+<nav class="navbar navbar-dark bg-primary">
+  <div class="container">
+    <span class="navbar-brand"> Programmes</span>
+    <button class="btn btn-outline-light btn-sm" onclick="history.back()">Retour</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <p>Nombre de programmes: {{ programmes.length }}</p>
+  <ul>
+    @for (p of programmes; track p.id) {
+
+    <li>{{ p.titre }} - {{ p.niveau }}</li>
+
+    }
+  </ul>
+</div>

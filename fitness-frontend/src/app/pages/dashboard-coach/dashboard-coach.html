@@ -1,0 +1,71 @@
+<nav class="navbar navbar-dark bg-warning">
+  <div class="container">
+    <span class="navbar-brand"> Fitness , Espace Coach</span>
+    <div>
+      <span class="text-dark me-3">Bonjour, {{ user?.prenom }}</span>
+      <button class="btn btn-outline-dark btn-sm" (click)="logout()">Déconnexion</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <div class="card shadow-sm border-warning">
+        <div class="card-body text-center">
+          <h5>Mes Programmes</h5>
+          <a routerLink="/programmes" class="btn btn-warning btn-sm mt-2">Gérer</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card shadow-sm border-success">
+        <div class="card-body text-center">
+          <h5>Réservations à traiter</h5>
+          <a routerLink="/reservations" class="btn btn-success btn-sm mt-2">Voir</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-warning">
+      <h5 class="mb-0">Mes Programmes</h5>
+    </div>
+    <div class="card-body">
+      <div class="list-group">
+        @for (p of programmes; track p.id) {
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ p.titre }}</strong>
+            <span class="badge bg-secondary ms-2">{{ p.niveau }}</span>
+          </div>
+          <button class="btn btn-danger btn-sm" (click)="supprimerProgramme(p.id)">
+            Supprimer
+          </button>
+        </div>
+        } @if (programmes.length === 0) {
+        <div class="text-muted">Aucun programme créé.</div>
+        }
+      </div>
+      <hr />
+      <h6>Créer un nouveau programme</h6>
+      <div class="row g-2">
+        <div class="col-md-4">
+          <input type="text" class="form-control" placeholder="Titre" [(ngModel)]="newTitre" />
+        </div>
+        <div class="col-md-4">
+          <select class="form-select" [(ngModel)]="newNiveau">
+            <option value="DEBUTANT">Débutant</option>
+            <option value="INTERMEDIAIRE">Intermédiaire</option>
+            <option value="AVANCE">Avancé</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          
+          <button class="btn btn-warning w-100" (click)="creerProgramme()">Créer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

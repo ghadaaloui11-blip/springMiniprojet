@@ -1,0 +1,56 @@
+<nav class="navbar navbar-dark bg-danger">
+  <div class="container">
+    <span class="navbar-brand"> Fitness , Administration</span>
+    <button class="btn btn-outline-light btn-sm" (click)="logout()">Déconnexion</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-danger text-white">
+      <h5 class="mb-0">Gestion des Utilisateurs</h5>
+    </div>
+    <div class="card-body">
+      <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Statut</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (u of users; track u.id) {
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.nom }}</td>
+            <td>{{ u.prenom }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+              <span class="badge bg-secondary">{{ u.role }}</span>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="u.actif ? 'bg-success' : 'bg-danger'">
+                {{ u.actif ? 'Actif' : 'Inactif' }}
+              </span>
+            </td>
+            <td>
+              <button
+                class="btn btn-sm"
+                [ngClass]="u.actif ? 'btn-danger' : 'btn-success'"
+                (click)="toggleActif(u.id)"
+              >
+                {{ u.actif ? 'Désactiver' : 'Activer' }}
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
